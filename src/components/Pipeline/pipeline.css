@@ -1,0 +1,191 @@
+.pipeline {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding: 24px 32px;
+}
+
+.connection-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* must not block clicks below */
+  z-index: 1;
+}
+
+/* ===== Layer columns (DESIGN_SPEC §6) ===== */
+.layer-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.layer-column--bordered {
+  border-left: 1px dashed var(--line-circuit);
+}
+
+.layer-column--l2 { background: rgba(231, 163, 62, 0.025); }
+.layer-column--l3 { background: rgba(95, 168, 162, 0.03); }
+
+.layer-column__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 0 8px 24px;
+}
+
+.layer-column__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.layer-column__icon {
+  height: 44px;
+  width: auto;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.layer-column__icon--l1 {
+  height: 52px; /* product render is wide; slightly taller to read */
+}
+
+.layer-column__number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: var(--text-lo);
+}
+
+.layer-column__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+}
+
+.layer-column__nodes {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
+  padding-top: 80px;
+}
+
+/* ===== Layer 2 hub (ROUTER left, VLM/RAG right sub-column) ===== */
+.layer2-hub {
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 56px;
+  padding-top: 122px;
+}
+
+.layer2-hub__left {
+  display: flex;
+  flex-direction: column;
+  /* router vertically centered on the corridor between VLM and RAG:
+     bottom offset = RAG height (100) + half corridor (28) - half router (50) */
+  padding-top: 78px;
+}
+
+.layer2-hub__right {
+  display: flex;
+  flex-direction: column;
+  gap: 56px; /* corridor — router→cloud lines pass through this gap */
+}
+
+/* ===== Node (DESIGN_SPEC §5) ===== */
+.node-wrap {
+  position: relative;
+  width: 180px;
+  height: 100px;
+}
+
+.node-ripple {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--amber);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.node {
+  position: relative;
+  z-index: 2;
+  width: 180px;
+  height: 100px;
+  border-radius: 6px;
+  border: 1.5px solid var(--line-circuit);
+  background: var(--bg-node);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Dual border — amber (incoming, left) → teal (outgoing, right) gradient */
+.node--dual {
+  background:
+    linear-gradient(var(--bg-node-active), var(--bg-node-active)) padding-box,
+    linear-gradient(90deg, var(--amber), var(--teal)) border-box !important;
+  border-color: transparent !important;
+}
+
+.node__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node__indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+  opacity: 0.4;
+  flex-shrink: 0;
+  transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+.node__indicator--active {
+  opacity: 1;
+  animation: indicatorPulse 1.5s ease-in-out infinite;
+}
+
+.node__label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--text-mid);
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.node__label--active {
+  color: var(--text-hi);
+}
+
+.node__sublabel {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-lo);
+  transition: color 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node__sublabel--active {
+  color: var(--text-mid);
+}

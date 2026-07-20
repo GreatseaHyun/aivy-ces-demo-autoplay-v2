@@ -1,0 +1,57 @@
+:root {
+  /* Backgrounds */
+  --bg-void:          #0c0a08;
+  --bg-panel:         #151210;
+  --bg-panel-raised:  #1e1a15;
+  --bg-node:          #322b21;
+  --bg-node-active:   #3a3226;
+
+  /* Borders & lines */
+  --line:             #46403a;
+  --line-soft:        #363028;
+  --line-circuit:     #575043;
+
+  /* Text */
+  --text-hi:          #f0e8d8;
+  --text-mid:         #bdb29a;
+  --text-lo:          #8a7e6a;
+  --text-label:       #a2947c;
+
+  /* Accent — Amber (Edge / On-device / fast path) */
+  --amber:            #e7a33e;
+  --amber-dim:        #b8822f;
+  --amber-glow:       rgba(231, 163, 62, 0.70);
+  --amber-particle:   rgba(231, 163, 62, 0.85);
+
+  /* Accent — Teal (Cloud / deep processing path) */
+  --teal:             #5fa8a2;
+  --teal-dim:         #4a8580;
+  --teal-glow:        rgba(95, 168, 162, 0.70);
+  --teal-particle:    rgba(95, 168, 162, 0.85);
+
+  /* Accent — Copper (structural, decorative) */
+  --copper:           #b5651d;
+  --copper-dim:       #8a4e16;
+
+  /* Status */
+  --status-online:    #7cb87a;
+  --status-error:     #c1502e;
+  --status-warn:      #d9a441;
+
+  /* Special */
+  --console-bg:       #0a0908;
+  --cursor-color:     var(--amber);
+
+  /* Typography */
+  --font-display:     'Rajdhani', sans-serif;
+  --font-body:        'Inter', sans-serif;
+  --font-mono:        'IBM Plex Mono', monospace;
+
+  --text-xs:          11px;
+  --text-sm:          12px;
+  --text-base:        14px;
+  --text-md:          15px;
+  --text-lg:          18px;
+  --text-xl:          22px;
+  --text-2xl:         28px;
+}

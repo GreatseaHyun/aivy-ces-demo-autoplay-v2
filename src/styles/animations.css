@@ -1,0 +1,29 @@
+/* Header system status dot pulse */
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 4px var(--status-online); opacity: 1; }
+  50%      { box-shadow: 0 0 10px var(--status-online); opacity: 0.75; }
+}
+
+/* Node indicator dot pulse when active (ANIMATION_SPEC §3) */
+@keyframes indicatorPulse {
+  0%, 100% { box-shadow: 0 0 4px currentColor; }
+  50%      { box-shadow: 0 0 10px currentColor; }
+}
+
+/* Console blinking block cursor — 1s step blink */
+@keyframes cursorBlink {
+  0%, 49%  { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Console line fade-in (100ms easeOut) */
+@keyframes lineFadeIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Telemetry event log entry slide-in */
+@keyframes eventSlideIn {
+  from { opacity: 0; transform: translateX(6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
